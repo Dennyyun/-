@@ -1,0 +1,31 @@
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+build/
+dist/
+*.egg-info/
+
+# 测试与开发工具缓存
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# 虚拟环境和本地配置
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# 编辑器和本地输出
+.vscode/
+.idea/
+outputs/
+*.log
+
+# 影刀生成的本地运行目录不作为源码提交
+xbot_robot/

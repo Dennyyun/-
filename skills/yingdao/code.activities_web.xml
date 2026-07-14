@@ -1,0 +1,1098 @@
+<item display="web" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html" kind="module" name="xbot.web">
+      <item.method />
+      <item.desc>
+Web处理模块，可用来创建Web对象、获取Web标题、url等信息，还可以处理网页上传/下载对话框
+</item.desc>
+      <item display="create" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#create" kind="function" name="xbot.web.create">
+        <item.method>create(url, mode='cef', *, load_timeout=20, stop_if_timeout=False, silent_running=False, executable_path=None, arguments=None) -&gt; xbot.web.browser.WebBrowser</item.method>
+        <item.desc>
+    打开网页
+    * @param url, 目标网址
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'360se'` 360安全浏览器
+        *`'firefox'` Firefox浏览器
+    * @param load_timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        * &gt;0, 等待时间
+        * 0, 不等待页面加载完成，立即返回
+        * -1, 无限等待，直到页面加载完成
+    * @param stop_if_timeout, 网页加载超时时是否停止加载网页, 默认是 `False` 不停止加载
+    * @param silent_running, 是否启用静默运行, 默认是 `False`, 不启用静默运行
+    * @param arguments, 命令行参数, 必须是目标浏览器支持的命令行, 可为空
+    * @return `WebBrowser`, 返回打开的网页对象
+    </item.desc>
+      </item>
+      <item display="get" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#get" kind="function" name="xbot.web.get">
+        <item.method>get(title=None, url=None, mode='cef', *, load_timeout=20, use_wildcard=False, stop_if_timeout=False, open_page=False, page_url=None, silent_running=False) -&gt; xbot.web.browser.WebBrowser</item.method>
+        <item.desc>
+    根据网址或标题获取网页, 默认模糊匹配, 如果`'use_wildcard'`为`True`则使用通配符方式匹配, 若匹配到多个网页,返回最新打开的网页
+    * @param title, 标题
+    * @param url, 网址
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param load_timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        * &gt;0, 等待时间
+        * 0, 不等待页面加载完成，立即返回
+        * -1, 无限等待，直到页面加载完成
+    * @param use_wildcard, 是否使用通配符方式匹配, 默认为`False`
+    * @param stop_if_timeout, 网页加载超时时是否停止加载网页, 默认是 `False` 不停止加载
+    * @param silent_running, 是否启用静默运行, 默认是 `False`, 不启用静默运行
+    * @param open_page，根据url或title匹配失败时，是否打开新的网页
+    * @param page_url, open_page=True时，指定打开的网页地址
+    * @return `WebBrowser`, 返回获取到的网页对象
+    </item.desc>
+      </item>
+      <item display="get_active" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#get_active" kind="function" name="xbot.web.get_active">
+        <item.method>get_active(mode='cef', *, load_timeout=20, stop_if_timeout=False, silent_running=False) -&gt; xbot.web.browser.WebBrowser</item.method>
+        <item.desc>
+    获取当前选中或激活的网页
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param load_timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+    * @param stop_if_timeout, 网页加载超时时是否停止加载网页, 默认是 `False` 不停止加载
+    * @param silent_running, 是否启用静默运行, 默认是 `False`, 不启用静默运行
+    * @return `WebBrowser`, 返回获取到的网页对象
+    </item.desc>
+      </item>
+      <item display="get_all" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#get_all" kind="function" name="xbot.web.get_all">
+        <item.method>get_all(mode='cef', *, title=None, url=None, use_wildcard=False, silent_running=False) -&gt; List[xbot.web.browser.WebBrowser]</item.method>
+        <item.desc>
+    获取已打开的网页对象列表, 默认获取所有网页, 可根据标题或网址筛选, 默认模糊匹配, 如果`'use_wildcard'`为`True`则使用通配符方式匹配
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param title, 标题
+    * @param url, 网址
+    * @param use_wildcard, 是否使用通配符方式匹配, 默认为`False`
+    * @param silent_running, 是否启用静默运行, 默认是 `False`, 不启用静默运行
+    * @return `List[WebBrowser]`, 返回已打开的网页对象列表
+    </item.desc>
+      </item>
+      <item display="get_cookies" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#get_cookies" kind="function" name="xbot.web.get_cookies">
+        <item.method>get_cookies(url, mode='cef', *, name=None, domain=None, path=None, secure=None, session=None) -&gt; list</item.method>
+        <item.desc>
+    从单个 cookie store 中获取与给定信息匹配的所有 cookie 集合
+    * @param url, 根据是否与给定的 URL比如 'https://www.winrobot360.com'匹配, 筛选浏览器cookie(url为必填项)
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'360se'` 360 安全浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param name, 根据是否与给定的 name匹配, 筛选cookie(值为空则忽略 name筛选条件)
+    * @param domain, 根据是否完全与给定的 domain比如 '.winrobot360.com'匹配, 或是否是其的子域名, 筛选cookie(浏览器类型为IE或值为空则忽略 domain筛选条件)
+    * @param path, 根据是否与给定的path比如 '/', 筛选cookie(浏览器类型为IE或值为空则忽略 path筛选条件)
+    * @param secure, 不传为 None 则忽略，不根据是否 secure 过滤 Cookie 集合, True 则获取 secure Cookie 集合, False 则获取非 secure Cookie 集合(浏览器类型为IE则忽略该设置)
+    * @param session, 不传为 None 则忽略，不根据是否为会话 Cookie 过滤 Cookie 集合，True 则获取会话 Cookie 集合, False 则获取永久性 Cookie 集合(浏览器类型为IE则忽略该设置)
+    * @return `list[dict]`, 返回筛选到的cookie列表, 列表项键包括'domain'、'expirationDate'、'name'、'value'、'httpOnly'..., 集合中的值可以通过比如 item['value'] 的方式获取"
+    </item.desc>
+      </item>
+            <item display="get_cookies_v2" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#get_cookies_v2" kind="function" name="xbot.web.get_cookies_v2">
+        <item.method>get_cookies_v2(mode='cef', *, name=None, url=None, domain=None, path=None, partition_key=None, secure=None, session=None) -&gt; list</item.method>
+        <item.desc>
+    从单个 cookie store 中获取与给定信息匹配的所有 cookie 集合，支持筛选具有 partitionKey 的 cookie 
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'360se'` 360 安全浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param name, 根据给定的 name 筛选cookie, 值为空则忽略 name 筛选条件
+    * @param url, 根据给定的 URL 比如 'https://www.winrobot360.com' 筛选cookie, 值为空则忽略 url筛选条件(IE 不能为空)
+    * @param domain, 根据给定的 domain 比如 '.winrobot360.com'匹配, 或是否是其的子域名, 筛选cookie, 浏览器类型为IE或值为空则忽略 domain 筛选条件
+    * @param path, 根据给定的 path 比如 '/', 筛选cookie, 浏览器类型为IE或值为空则忽略 path 筛选条件
+    * @param partition_key, 根据给定的 partition key 比如 'https://taobao.com', 筛选cookie, 浏览器类型为IE或cef或者值为空则忽略 partition key 筛选条件
+    * @param secure, 不传为 None 则忽略，不根据是否 secure 过滤 Cookie 集合, True 则获取 secure Cookie 集合, False 则获取非 secure Cookie 集合, 浏览器类型为IE则忽略该参数
+    * @param session, 不传为 None 则忽略，不根据是否为会话 Cookie 过滤 Cookie 集合，True 则获取会话 Cookie 集合, False 则获取永久性 Cookie 集合, 浏览器类型为IE则忽略该参数
+    * @return `list[dict]`, 返回筛选到的cookie列表, 列表项键包括'domain'、'expirationDate'、'name'、'value'、'httpOnly'..., 集合中的值可以通过比如 item['value'] 的方式获取"
+    </item.desc>
+      </item>
+      <item display="get_cookie" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#get_cookie" kind="function" name="xbot.web.get_cookie">
+        <item.method>get_cookie(url, mode='cef', *, name=None) -&gt; dict</item.method>
+        <item.desc>
+    获取特定cookie信息
+    * @param url, 根据是否与给定的 URL比如 'https://www.winrobot360.com'匹配, 筛选浏览器cookie(url为必填项)
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param name, 根据是否与给定的 name匹配, 筛选cookie(值为空则忽略 name筛选条件)
+    * @return `dict`, 返回获取到的 cookie，cookie 键包括'domain'、'expirationDate'、'name'、'value'、'httpOnly'...(ie只包括name, value), cookie 的值可以通过比如 cookie['value'] 的方式获取"
+    </item.desc>
+      </item>
+      <item display="set_cookie" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#set_cookie" kind="function" name="xbot.web.set_cookie">
+        <item.method>set_cookie(url, mode='cef', *, name=None, value=None, sessionCookie=True, expires=100, domain=None, path=None, httpOnly=False, secure=False)</item.method>
+        <item.desc>
+    根据指定的 cookie 数据设置 cookie，若存在等效 cookie 则覆盖
+    * @param url, cookie url，与 cookie 设置相关联的 url，该值影响创建 cookie 的默认 domain 和 path 值
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param name, cookie name, 忽略则为空
+    * @param value, cookie value，忽略则为空
+    * @param sessionCookie, 默认为 True，设置为会话 cookie，浏览器关闭后失效。False 则设置为持久化 cookie，需要指定 cookie 有效期
+    * @param expires, 持久化 cookie 需要设置有效期（cookie 生效到失效的时间间隔，单位为秒），默认 100s
+    * @param domain, cookie domain，默认为 url 的 domain 部分。忽略这该 cookie 为 host-only cookie
+    * @param path, cookie path，默认为 url 的 path 部分，忽略则为空
+    * @param httpOnly, 设置该 cookie 是否被标记为 HttpOnly，默认为 False
+    * @param secure, 设置该 cookie 是否被标记为 Secure，默认为 False
+    </item.desc>
+      </item>
+      <item display="remove_cookie" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#remove_cookie" kind="function" name="xbot.web.remove_cookie">
+        <item.method>remove_cookie(url, name, mode='cef')</item.method>
+        <item.desc>
+    移除通过 cookie url、 cookie name 指定的 cookie
+    * @param url, cookie url，将被移除的 cookie url
+    * @param name, cookie name, 将被移除的 cookie 名称
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'` 影刀浏览器,
+        *`'chrome'` Google Chrome浏览器
+        *`'edge'` Microsoft Edge浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    </item.desc>
+      </item>
+      <item display="close_all" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#close_all" kind="function" name="xbot.web.close_all">
+        <item.method>close_all(mode='cef', *, task_kill=False, ignore_beforeunload=False) -&gt; None</item.method>
+        <item.desc>
+    关闭所有网页
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        * `'cef'`, 影刀浏览器,
+        * `'chrome'`, Google Chrome浏览器
+        *`'ie'` Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param task_kill, 是否终止浏览器进程, 默认False. 若为True, 将强制结束属于当前用户的指定浏览器进程和由它启动的所有子进程
+    * @param ignore_beforeunload, 是否忽略关闭前的`确认离开页面`对话框, 默认False, 仅适用于 Chrome、Edge、360 安全浏览器和其它自定义浏览器
+    </item.desc>
+      </item>
+      <item display="handle_save_dialog" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#handle_save_dialog" kind="function" name="xbot.web.handle_save_dialog">
+        <item.method>handle_save_dialog(file_folder, dialog_result='ok', mode='cef', *, file_name=None, overwrite=True, wait_complete=False, wait_complete_timeout=300, simulative=False, clipboard_input=True, wait_appear_timeout=20, force_ime_ENG=False, send_key_delay=50, focus_timeout=1000) -&gt; str</item.method>
+        <item.desc>
+    处理网页下载对话框
+    * @param file_folder, 文件保存路径
+    * @param dialog_result, 点击下载对话框中按钮 
+        * `'ok'`, 确认下载
+        * `'cancel'`, 取消下载
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'`, 影刀浏览器,
+        *`'chrome'`, Google Chrome浏览器
+        *`'ie'`, Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param file_name, 保存文件名, 为None时, 使用下载资源默认文件名, 若无默认文件名则自动为下载资源生成不重复的文件名
+    * @param overwrite, 指定当保存文件夹下已存在同名文件时要执行的操作, True: 覆盖; False: 自动添加后缀; 默认值为`True`
+    * @param wait_complete, 是否等待下载完成，默认为False
+    * @param wait_complete_timeout, 等待下载超时时间，单位(秒)
+    * @param simulative, 模拟输入: 通过模拟人工的方式触发输入事件; 非模拟输入(自动化接口输入): 调用元素自身实现的自动化接口输入; 默认值为`True`
+    * @param clipboard_input, 是否使用剪切板输入文件路径
+    * @param wait_appear_timeout, 等待对话框出现超时时间, 默认20s, 如果下载对话框超时未出现则抛出`UIAError`的异常
+    * @param force_ime_ENG, 使用模拟输入时会自动切换当前输入法为英文输入状态, 以避免输入法造成的输入错误问题。存在不常见的输入法切换英文输入状态不成功的情况, 需要指定强制加载美式键盘(ENG), 确保模拟输入不受中文输入法影响, 默认值为`False`
+    * @param send_key_delay, 两次按键之间的时间间隔，默认为50ms
+    * @param focus_timeout, 焦点超时时间(获取焦点和输入操作的间隔), 默认为1000ms
+    </item.desc>
+      </item>
+      <item display="handle_upload_dialog" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web.html#handle_upload_dialog" kind="function" name="xbot.web.handle_upload_dialog">
+        <item.method>handle_upload_dialog(filenames, dialog_result='ok', mode='cef', *, simulative=False, clipboard_input=True, wait_appear_timeout=20, force_ime_ENG=False, send_key_delay=50, focus_timeout=1000) -&gt; None</item.method>
+        <item.desc>
+    处理网页上传对话框
+    * @param filenames, 要上传文件完整路径; 如果需要多文件上传, 在python模式下输入完整路径数组，比如: ["C:\test.txt","C:\text1.txt"]
+    * @param dialog_result, 点击上传对话框中按钮 
+        * `'ok'`, 确认上传
+        * `'cancel'`, 取消上传
+    * @param mode, 浏览器类型
+        *`'auto'` 自动选择浏览器类型
+        *`'cef'`, 影刀浏览器,
+        *`'chrome'`, Google Chrome浏览器
+        *`'ie'`, Internet Explorer浏览器
+        *`'firefox'` FIrefox浏览器 
+    * @param simulative, 模拟输入: 通过模拟人工的方式触发输入事件; 非模拟输入(自动化接口输入): 调用元素自身实现的自动化接口输入; 默认值为`True`
+    * @param clipboard_input, 剪切板输入: 将输入内容添加到剪切板通过Ctrl+V指令将内容填写到输入框避免输入法问题
+    * @param wait_appear_timeout, 等待上传对话框出现超时时间, 默认20s, 如果上传对话框超时未出现则抛出`UIAError`的异常
+    * @param force_ime_ENG, 使用模拟输入时会自动切换当前输入法为英文输入状态, 以避免输入法造成的输入错误问题。存在不常见的输入法切换英文输入状态不成功的情况, 需要指定强制加载美式键盘(ENG), 确保模拟输入不受中文输入法影响, 默认值为`False`
+    * @param send_key_delay, 两次按键之间的时间间隔，默认为50ms
+    * @param focus_timeout, 焦点超时时间(获取焦点和输入操作的间隔), 默认为1000ms
+    </item.desc>
+      </item>
+      <item display="WebElement" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html" kind="class" name="xbot.web.WebElement">
+        <item.method>WebElement(controller, bid, eid)</item.method>
+        <item.desc>
+    网页元素自动化模块
+    </item.desc>
+        <item display="find" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#find" kind="function" name="xbot.web.WebElement.find">
+          <item.method>find(self, selector, *, timeout=10) -&gt; 'WebElement'</item.method>
+          <item.desc>
+        在当前元素中获取与选择器匹配的网页元素对象, 如果找到多个或者未找到相似控件则抛出 `UIAError` 异常
+        * @param selector, 要查找的选择器, 支持以下格式: 
+            * 选择器名称, `str`类型
+            * 选择器对象, `Selector`类型
+        * @param timeout, 查找并返回与当前选择器匹配网页元素的元素对象, 默认超时时间20s
+        * @return `WebElement`, 返回与目标元素相似的第一个网页元素对象
+        </item.desc>
+        </item>
+        <item display="find_by_css" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#find_by_css" kind="function" name="xbot.web.WebElement.find_by_css">
+          <item.method>find_by_css(self, css_selector, *, timeout=10) -&gt; 'WebElement'</item.method>
+          <item.desc>
+        在当前元素中获取符合CSS选择器的网页元素, 如果找到多个或者未找到相似控件则抛出 `UIAError` 异常
+        * @param css_selector, CSS选择器 (`str`)
+        * @param timeout, 查找并返回当前网页满足CSS选择器的网页元素对象, 默认超时时间20s
+        * @return `WebElement`, 返回满足CSS选择器条件的第一个网页元素对象
+        </item.desc>
+        </item>
+        <item display="find_by_xpath" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#find_by_xpath" kind="function" name="xbot.web.WebElement.find_by_xpath">
+          <item.method>find_by_xpath(self, xpath_selector, *, timeout=10) -&gt; 'WebElement'</item.method>
+          <item.desc>
+        在当前元素中获取符合xpath选择器的网页元素, 如果找到多个或者未找到相似控件则抛出 `UIAError` 异常
+        * @param xpath_selector, xpath选择器 (`str`)
+        * @param timeout, 查找并返回当前网页满足Xpath选择器的网页元素对象, 默认超时时间20s
+        * @return `WebElement`, 返回满足Xpath选择器条件的第一个网页元素对象
+        </item.desc>
+        </item>
+        <item display="find_all" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#find_all" kind="function" name="xbot.web.WebElement.find_all">
+          <item.method>find_all(self, selector, *, timeout=10) -&gt; 'list[WebElement]'</item.method>
+          <item.desc>
+        在当前元素中获取与选择器匹配的相似网页元素列表
+        * @param selector, 要查找的选择器, 支持以下格式: 
+            * 选择器名称, `str`类型
+            * 选择器对象, `Selector`类型
+        * @param timeout, 查找并返回与当前选择器匹配的全部网页元素列表的超时时间, 默认超时时间20s
+        * @return `list&lt;WebElement&gt;`, 返回与目标网页元素相似的全部网页元素列表
+        </item.desc>
+        </item>
+        <item display="find_all_by_css" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#find_all_by_css" kind="function" name="xbot.web.WebElement.find_all_by_css">
+          <item.method>find_all_by_css(self, css_selector, *, timeout=10) -&gt; 'list[WebElement]'</item.method>
+          <item.desc>
+        在当前元素中获取符合CSS选择器的网页元素列表
+        * @param css_selector, CSS选择器 (`str`)
+        * @param timeout, 查找并返回满足CSS选择器条件的全部网页元素列表的超时时间, 默认超时时间20s
+        * @return `list&lt;WebElement&gt;`, 返回满足CSS选择器条件的全部网页元素列表
+        </item.desc>
+        </item>
+        <item display="find_all_by_xpath" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#find_all_by_xpath" kind="function" name="xbot.web.WebElement.find_all_by_xpath">
+          <item.method>find_all_by_xpath(self, xpath_selector, *, timeout=10) -&gt; 'list[WebElement]'</item.method>
+          <item.desc>
+        在当前元素中获取符合Xpath选择器的网页元素列表
+        * @param xpath_selector, Xpath选择器 (`str`)
+        * @param timeout, 查找并返回满足Xpath选择器条件的全部网页元素列表的超时时间, 默认超时时间20s
+        * @return `list&lt;WebElement&gt;`, 返回满足Xpath选择器条件的全部网页元素列表
+        </item.desc>
+        </item>
+        <item display="parent" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#parent" kind="function" name="xbot.web.WebElement.parent">
+          <item.method>parent(self) -&gt; 'WebElement'</item.method>
+          <item.desc>
+        获取当前元素的父元素
+        * @return `WebElement`, 返回当前元素的父元素
+        </item.desc>
+        </item>
+        <item display="children" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#children" kind="function" name="xbot.web.WebElement.children">
+          <item.method>children(self) -&gt; 'list[WebElement]'</item.method>
+          <item.desc>
+        获取当前元素的所有子元素
+        * @return `List&lt;WebElement&gt;`, 返回当前元素的所有子元素
+        </item.desc>
+        </item>
+        <item display="child_at" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#child_at" kind="function" name="xbot.web.WebElement.child_at">
+          <item.method>child_at(self, index) -&gt; 'WebElement'</item.method>
+          <item.desc>
+        获取指定位置的子元素
+        * @param index, 子元素的位置索引，从0开始计数
+        * @return `WebElement`, 返回指定位置的子元素
+        </item.desc>
+        </item>
+        <item display="next_sibling" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#next_sibling" kind="function" name="xbot.web.WebElement.next_sibling">
+          <item.method>next_sibling(self) -&gt; 'WebElement'</item.method>
+          <item.desc>
+        获取下一个并列的兄弟元素
+        * @return `WebElement`, 返回下一个并列的兄弟元素
+        </item.desc>
+        </item>
+        <item display="click" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#click" kind="function" name="xbot.web.WebElement.click">
+          <item.method>click(self, *, button='left', simulative=True, keys='none', delay_after=1, move_mouse=False, anchor=None) -&gt; 'None'</item.method>
+          <item.desc>
+        单击当前网页元素
+        * @param button, 点击时的具体鼠标按键, 如鼠标左键、右键等, 默认是左键
+            * `'left'`, 鼠标左键
+            * `'right'`, 鼠标右键
+        * @param simulative, 是否模拟人工点击, 模拟人工时鼠标回有明显的移动轨迹移动到目标元素上再进行点击, 不模拟时会瞬间移动到目标元素上并进行点击, 默认值为`True`
+        * @param move_mouse, 是否显示鼠标移动轨迹, 默认为`False`，不显示鼠标移动轨迹
+        * @param keys, 单击网页元素时的键盘辅助按钮, 如`Alt`键、`Ctrl`键等, 可以为空默认值为空
+            * `'none'`, 不需要键盘辅助按钮
+            * `'alt'`, 使用alt键作为辅助按钮
+            * `'ctrl'`, 使用ctrl键作为辅助按钮
+            * `'shift'`, 使用shift键作为辅助按钮
+            * `'win'`, 使用win(窗口)键作为辅助按钮
+        * @param anchor, 锚点, 鼠标点击元素的位置以及偏移量元组, 可为 `None`, 默认值为 `None` 为 `None` 时默认点击目标中心且无偏移量, 参数结构如下:
+            * `'sudoku_part'`, 鼠标点击的位置, 默认点击中心
+                * `'topLeft'`, 点击左上角
+                * `'topCenter'`, 点击上中部
+                * `'topRight'`, 点击右上角
+                * `'middleLeft'`, 点击左中部
+                * `'middleCenter'`, 点击中心
+                * `'middleRight'`, 点击中部
+                * `'bottomLeft'`, 点击下角
+                * `'bottomCenter'`, 点击下中部
+                * `'bottomRight'`, 点击右下角
+                * `'random'`, 随机在元素矩形范围内选择锚点
+            * `'offset_x'`, 鼠标位置的水平偏移量
+            * `'offset_y'`, 鼠标位置的垂直偏移量
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        </item.desc>
+        </item>
+        <item display="dblclick" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#dbclick" kind="function" name="xbot.web.WebElement.dblclick">
+          <item.method>dblclick(self, *, simulative=True, delay_after=1, move_mouse=False, anchor=None) -&gt; 'None'</item.method>
+          <item.desc>
+        双击当前网页元素
+        * @param simulative, 是否模拟人工双击, 模拟人工时鼠标回有明显的移动轨迹移动到目标元素上再进行双击, 不模拟时会瞬间移动到目标元素上并进行双击, 默认值为`True`
+        * @param move_mouse, 是否显示鼠标移动轨迹, 默认为`False`，不显示鼠标移动轨迹
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        * @param anchor, 锚点, 鼠标双击元素的位置以及偏移量元组, 可为 `None`, 默认值为 `None` 为 `None` 时默认双击目标中心且无偏移量, 参数结构如下:
+            * `'sudoku_part'`, 鼠标双击的位置, 默认双击中心
+                * `'topLeft'`, 双击左上角
+                * `'topCenter'`, 双击上中部
+                * `'topRight'`, 双击右上角
+                * `'middleLeft'`, 双击左中部
+                * `'middleCenter'`, 双击中心
+                * `'middleRight'`, 双击中部
+                * `'bottomLeft'`, 双击下角
+                * `'bottomCenter'`, 双击下中部
+                * `'bottomRight'`, 双击右下角
+                * `'random'`, 随机在元素矩形范围内选择锚点
+            * `'offset_x'`, 鼠标位置的水平偏移量
+            * `'offset_y'`, 鼠标位置的垂直偏移量
+        </item.desc>
+        </item>
+        <item display="input" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#input" kind="function" name="xbot.web.WebElement.input">
+          <item.method>input(self, text: 'str', *, simulative=True, cdp_input=False, driver_input=False, append=False, contains_hotkey=False, force_ime_ENG=False, send_key_delay=50, focus_timeout=1000, delay_after=1, click_before_input=True, anchor=None, input_check=False, retry_times=3, check_value='') -&gt; 'None'</item.method>
+          <item.desc>
+        填写网页输入框
+        * @param text, 需要填写到网页输入框元素中的文本内容, 可包含快捷键
+        * @param simulative, 模拟输入: 通过模拟人工的方式触发输入事件; 非模拟输入(自动化接口输入): 调用元素自身实现的自动化接口输入; 默认值为`True`
+        * @param cdp_input, 极速直写输入: 是否使用极速直写输入, 与网页对象的[运行时不抢占鼠标键盘]功能一致, 但只对单个指令生效; 默认值为`False`
+        * @param append, 是否是追加输入, 追加输入时不会覆盖输入框中原有的内容, 会在原有内容的末尾追加新的内容, 非追加输入时输入内容会覆盖掉输入框中原有内容, 默认值为`False`
+        * @param driver_input, 是否使用驱动输入, 该参数只有在非静默模式下生效，默认值为`False`
+        * @param contains_hotkey, 输入内容是否包含快捷键, 该参数只在模拟人工输入时生效, 默认值为`False`
+        * @param force_ime_ENG, 使用模拟输入时会自动切换当前输入法为英文输入状态, 以避免输入法造成的输入错误问题。存在不常见的输入法切换英文输入状态不成功的情况, 需要指定强制加载美式键盘(ENG), 确保模拟输入不受中文输入法影响, 默认值为`False`
+        * @param send_key_delay, 两次按键之间的时间间隔(对影刀浏览器该参数无效)，默认为50ms
+        * @param focus_timeout, 焦点超时时间(获取焦点和输入操作的间隔), 默认为1000ms
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        * @param click_before_input 输入前点击元素，默认True
+        * @param anchor, 锚点, 鼠标点击元素的位置以及偏移量元组, 示例: anchor=('topLeft', 100, 100), 可为 `None`, 默认值为 `None` 为 `None` 时默认点击目标中心且无偏移量, 参数结构如下:
+            * `'sudoku_part'`, 鼠标点击的位置, 默认点击中心
+                * `'topLeft'`, 点击左上角
+                * `'topCenter'`, 点击上中部
+                * `'topRight'`, 点击右上角
+                * `'middleLeft'`, 点击左中部
+                * `'middleCenter'`, 点击中心
+                * `'middleRight'`, 点击中部
+                * `'bottomLeft'`, 点击下角
+                * `'bottomCenter'`, 点击下中部
+                * `'bottomRight'`, 点击右下角
+                * `'random'`, 随机在元素矩形范围内选择锚点
+            * `'offset_x'`, 鼠标位置的水平偏移量
+            * `'offset_y'`, 鼠标位置的垂直偏移量
+        * @param input_check, 是否开启输入验证功能, 开启后会在每次输入完成后对输入结果进行验证, 如果校验失败则重新输入, 直到校验成功或者重试次数用完为止, 默认值为`False`
+        * @param retry_times, 输入验证失败后的重试次数, 该参数只在`input_check`参数值为`True`时生效, 默认值为3次;追加输入时不支持重试, 该值会被强制设置为0
+        * @param check_value, 输入验证的内容, 该参数只在`input_check`参数值为`True`时生效, 默认值为空字符串, 追加输入场景或输入内容包含快捷键时该值不可为空
+        </item.desc>
+        </item>
+        <item display="clipboard_input" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#clipboard_input" kind="function" name="xbot.web.WebElement.clipboard_input">
+          <item.method>clipboard_input(self, text: 'str', *, append=False, focus_timeout=1000, delay_after=1, send_key_delay=50, click_before_input=True, anchor=None, input_check=False, retry_times=3, check_value='') -&gt; 'None'</item.method>
+          <item.desc>
+        通过剪切板填写网页输入框(可有效避免输入法问题)
+        * @param text, 需要填写到网页输入框元素中的文本内容
+        * @param append, 是否是追加输入, 追加输入时不会覆盖输入框中原有的内容, 会在原有内容的末尾追加新的内容, 非追加输入时输入内容会覆盖掉输入框中原有内容, 默认值为`False`
+        * @param focus_timeout, 焦点超时时间(获取焦点和输入操作的间隔), 默认为1000ms
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        * @param send_key_delay, ctrldown + 延时 + a/v + 延时 + ctrlup 默认时间为50ms
+        * @param click_before_input 输入前点击元素，默认True
+        * @param anchor, 锚点, 鼠标点击元素的位置以及偏移量元组, 可为 `None`, 默认值为 `None` 为 `None` 时默认点击目标中心且无偏移量, 参数结构如下:
+            * `'sudoku_part'`, 鼠标点击的位置, 默认点击中心
+                * `'topLeft'`, 点击左上角
+                * `'topCenter'`, 点击上中部
+                * `'topRight'`, 点击右上角
+                * `'middleLeft'`, 点击左中部
+                * `'middleCenter'`, 点击中心
+                * `'middleRight'`, 点击中部
+                * `'bottomLeft'`, 点击下角
+                * `'bottomCenter'`, 点击下中部
+                * `'bottomRight'`, 点击右下角
+                * `'random'`, 随机在元素矩形范围内选择锚点
+            * `'offset_x'`, 鼠标位置的水平偏移量
+            * `'offset_y'`, 鼠标位置的垂直偏移量
+        * @param input_check, 是否开启输入校验功能, 开启后会在每次输入完成后对输入结果进行校验, 如果校验失败则重新输入, 直到校验成功或者重试次数用完为止, 默认值为`False`
+        * @param retry_times, 输入校验失败后的重试次数, 该参数只在`input_check`参数值为`True`时生效, 默认值为3次, 追加输入时不支持重试, 该值会被强制设置为0
+        * @param check_value, 输入校验的内容, 该参数只在`input_check`参数值为`True`时生效, 默认值为空字符串, 追加输入场景该值不可为空
+        </item.desc>
+        </item>
+        <item display="focus" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#focus" kind="function" name="xbot.web.WebElement.focus">
+          <item.method>focus(self) -&gt; 'None'</item.method>
+          <item.desc>
+        选中(激活)当前元素
+        </item.desc>
+        </item>
+        <item display="hover" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#hover" kind="function" name="xbot.web.WebElement.hover">
+          <item.method>hover(self, simulative=True, delay_after=1, anchor=None) -&gt; 'None'</item.method>
+          <item.desc>
+        鼠标悬停在当前网页元素上
+        * @param simulative, 是否模拟人工悬停, 模拟人工悬停时会有明显的鼠标移动轨迹, 非模拟时鼠标会瞬间移动目标元素上
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        * @param anchor, 锚点, 鼠标悬停元素的位置以及偏移量元组, 可为 `None`, 默认值为 `None` 为 `None` 时默认点击目标中心且无偏移量, 参数结构如下:
+            * `'sudoku_part'`, 鼠标悬停的位置, 默认悬停在中心
+                * `'topLeft'`, 悬停在左上角
+                * `'topCenter'`, 悬停在上中部
+                * `'topRight'`, 悬停在右上角
+                * `'middleLeft'`, 悬停在左中部
+                * `'middleCenter'`, 悬停在中心
+                * `'middleRight'`, 悬停在中部
+                * `'bottomLeft'`, 悬停左下角
+                * `'bottomCenter'`, 悬停在下中部
+                * `'bottomRight'`, 悬停在右下角
+                * `'random'`, 随机在元素矩形范围内选择锚点
+            * `'offset_x'`, 鼠标位置的水平偏移量
+            * `'offset_y'`, 鼠标位置的垂直偏移量
+        </item.desc>
+        </item>
+        <item display="get_text" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_text" kind="function" name="xbot.web.WebElement.get_text">
+          <item.method>get_text(self) -&gt; 'str'</item.method>
+          <item.desc>
+        获取当前网页元素的文本内容
+        * @return `str`, 返回当前网页元素的文本内容
+        </item.desc>
+        </item>
+        <item display="get_html" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_html" kind="function" name="xbot.web.WebElement.get_html">
+          <item.method>get_html(self) -&gt; 'str'</item.method>
+          <item.desc>
+        获取当前网页元素的HTML内容
+        * @return `str`, 返回当前网页元素的HTNL内容
+        </item.desc>
+        </item>
+        <item display="get_value" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_value" kind="function" name="xbot.web.WebElement.get_value">
+          <item.method>get_value(self) -&gt; 'str'</item.method>
+          <item.desc>
+        获取当前网页元素的值
+        * @return `str`, 返回当前网页元素的值
+        </item.desc>
+        </item>
+        <item display="set_value" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#set_value" kind="function" name="xbot.web.WebElement.set_value">
+          <item.method>set_value(self, value: 'str') -&gt; 'None'</item.method>
+          <item.desc>
+        设置当前网页元素的文本值
+        * @param value, 需要设置到网页元素上的文本值
+        </item.desc>
+        </item>
+        <item display="check" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#check" kind="function" name="xbot.web.WebElement.check">
+          <item.method>check(self, mode='check', delay_after=1) -&gt; 'None'</item.method>
+          <item.desc>
+        设置网页复选框
+        * @param mode, 设置网页复选框的结果, 默认为选中
+            * `'check'`, 选中复选框
+            * `'uncheck'`, 取消选中
+            * `'toggle'`, 取反, 如当前是`'check'`则改为`'uncheck'`, 反正则从 `'uncheck'` 变为 `'check'`
+         * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        </item.desc>
+        </item>
+        <item display="select" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#select" kind="function" name="xbot.web.WebElement.select">
+          <item.method>select(self, item: 'str', *, mode='fuzzy', delay_after=1) -&gt; 'None'</item.method>
+          <item.desc>
+        按选项内容设置单选网页下拉框元素
+        * @param item, 要设置的网页下拉框元素的某一项的文本内容
+        * @param mode, 查找项的匹配模式, 默认是模糊匹配
+            * `'fuzzy'`, 模糊匹配
+            * `'exact'`, 精准匹配
+            * `'regex'`, 正则匹配
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        </item.desc>
+        </item>
+        <item display="select_multiple" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#select_multiple" kind="function" name="xbot.web.WebElement.select_multiple">
+          <item.method>select_multiple(self, items: 'typing.List[str]', *, mode='fuzzy', append=False, delay_after=1) -&gt; 'None'</item.method>
+          <item.desc>
+        按选项内容设置多选网页下拉框元素
+        * @param item, 要设置的多选网页下拉框元素的某一项或多项的文本内容
+        * @param mode, 查找项的匹配模式, 默认是模糊匹配
+            * `'fuzzy'`, 模糊匹配
+            * `'exact'`, 精准匹配
+            * `'regex'`, 正则匹配
+        * @param append, 是否追加设置, 默认值为`False`
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        </item.desc>
+        </item>
+        <item display="select_by_index" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#select_by_index" kind="function" name="xbot.web.WebElement.select_by_index">
+          <item.method>select_by_index(self, index: 'int', delay_after=1) -&gt; 'None'</item.method>
+          <item.desc>
+        按下标设置单选网页下拉框元素
+        * @param index, 要设置的单选网页下拉框元素的某一项下标值, 下标值从`0`开始
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        </item.desc>
+        </item>
+        <item display="select_multiple_by_index" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#select_multiple_by_index" kind="function" name="xbot.web.WebElement.select_multiple_by_index">
+          <item.method>select_multiple_by_index(self, indexes: 'typing.List[int]', *, append=False, delay_after=1) -&gt; 'None'</item.method>
+          <item.desc>
+        按下标设置多选网页下拉框元素
+        * @param index, 要设置的多项网页下拉框元素的某一项或多项的下标值列表, 下标值从`0`开始
+        * @param append, 是否追加设置, 默认值为`False`
+        * @param delay_after, 执行成功后延迟执行时间, 默认时间为1s
+        </item.desc>
+        </item>
+        <item display="get_select_options" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_select_options" kind="function" name="xbot.web.WebElement.get_select_options">
+          <item.method>get_select_options(self) -&gt; 'typing.List[typing.Tuple]'</item.method>
+          <item.desc>
+        获取网页下拉框当前选中的值
+        * @return `typing.List[typing.Tuple]`, 返回下拉框当前被选中的值的列表，如果是单选下拉框则返回长度为1的列表
+        </item.desc>
+        </item>
+        <item display="set_attribute" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#set_attribute" kind="function" name="xbot.web.WebElement.set_attribute">
+          <item.method>set_attribute(self, name: 'str', value: 'str') -&gt; 'None'</item.method>
+          <item.desc>
+        设置网页元素属性值
+        * @param name, 元素属性名称
+        * param value, 要设置的元素属性值
+        </item.desc>
+        </item>
+        <item display="get_attribute" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_attribute" kind="function" name="xbot.web.WebElement.get_attribute">
+          <item.method>get_attribute(self, name: 'str') -&gt; 'str'</item.method>
+          <item.desc>
+        获取网页元素属性值
+        * @param name, 元素属性名称, 指定'absoluteUrl': 获取元素获取网页链接地址，并智能识别并补充地址前缀（http:// 或 https://）
+        * @return `str`, 返回网页元素目标属性的属性值
+        </item.desc>
+        </item>
+        <item display="get_all_attributes" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_all_attributes" kind="function" name="xbot.web.WebElement.get_all_attributes">
+          <item.method>get_all_attributes(self) -&gt; 'typing.List[typing.Tuple]'</item.method>
+          <item.desc>
+        获取网页元素的全部属性值
+        * @return `typing.List[typing.Tuple]`, 返回目标网页元素的全部属性名与属性值的组合列表
+        </item.desc>
+        </item>
+        <item display="get_bounding" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_bounding" kind="function" name="xbot.web.WebElement.get_bounding">
+          <item.method>get_bounding(self, to96dpi=True, relative_to='screen') -&gt; 'typing.Tuple'</item.method>
+          <item.desc>
+        获取网页元素相对于屏幕或浏览器客户区左上角的位置
+        * @param to96dpi, 是否需要将边框属性转换成dpi为96的对应属性值
+        * @param relative_to, 获取元素相对于屏幕或所在窗口的位置信息, 默认相对于屏幕
+            * `'screen'`, 相对于屏幕左上角
+            * `'window'`, 相对于浏览器客户区域左上角
+        * @return `typing.Tuple`, 返回网页元素的位置信息, 如('x', 'y', 'width', 'height')
+        </item.desc>
+        </item>
+        <item display="extract_table" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#extract_table" kind="function" name="xbot.web.WebElement.extract_table">
+          <item.method>extract_table(self) -&gt; 'typing.List[typing.List[str]]'</item.method>
+          <item.desc>
+        获取当前元素所属表格的内容列表
+        * @return `typing.List[typing.Tuple]`, 返回数据表格内容
+        </item.desc>
+        </item>
+        <item display="get_basetable_value" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_basetable_value" kind="function" name="xbot.web.WebElement.get_basetable_value">
+          <item.method>get_basetable_value(self, *, exclude_thead=False) -&gt; 'typing.List[typing.List[str]]'</item.method>
+          <item.desc>
+        获取批量数据抓取整个表格的内容列表
+        * @param exclude_thead, 表格数据抓取多页时，只保留第一页抓取结果的表头。默认 False，结果保留每页抓取的结果的表头（仅对表格元素生效）
+        </item.desc>
+        </item>
+        <item display="screenshot" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#screenshot" kind="function" name="xbot.web.WebElement.screenshot">
+          <item.method>screenshot(self, folder_path, *, filename=None) -&gt; 'str'</item.method>
+          <item.desc>
+        对目标元素进行截图, 并将图片进行保存
+        * @param folder_path, 元素截图后图片需要保存的路径
+        * @param filename, 截图后图片保存后的名称, 可为空, 为空时会根据当前时间自动生成文件名称, 注意文件名不能包含下列任何字符: \ / : * ? " &lt; &gt; |
+        * @return `str`, 返回截图保存后的完整文件路径
+        </item.desc>
+        </item>
+        <item display="screenshot_to_clipboard" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#screenshot_to_clipboard" kind="function" name="xbot.web.WebElement.screenshot_to_clipboard">
+          <item.method>screenshot_to_clipboard(self) -&gt; 'None'</item.method>
+          <item.desc>
+        对目标元素进行截图, 并将图片添加到剪切板中
+        </item.desc>
+        </item>
+        <item display="is_checked" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#is_checked" kind="function" name="xbot.web.WebElement.is_checked">
+          <item.method>is_checked(self) -&gt; 'bool'</item.method>
+          <item.desc>
+        判断网页复选框元素是否被选中
+        * @return `bool`, 返回元素的选中状态, 选中返回`True`, 否则返回`False`
+        </item.desc>
+        </item>
+        <item display="is_enabled" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#is_enabled" kind="function" name="xbot.web.WebElement.is_enabled">
+          <item.method>is_enabled(self) -&gt; 'bool'</item.method>
+          <item.desc>
+        判断网页元素是否可用
+        * @return `bool`, 返回网页元素的可用状态, 可用返回`True`, 否则返回`False`
+        </item.desc>
+        </item>
+        <item display="is_displayed" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#is_displayed" kind="function" name="xbot.web.WebElement.is_displayed">
+          <item.method>is_displayed(self) -&gt; 'bool'</item.method>
+          <item.desc>
+        判断网页元素是否可见
+        * @return `'bool'`, 返回网页元素的可见性, 可见返回`True`不可见返回`False` 
+        </item.desc>
+        </item>
+        <item display="execute_javascript" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#execute_javascript" kind="function" name="xbot.web.WebElement.execute_javascript">
+          <item.method>execute_javascript(self, code, argument=None, execution_world='ISOLATED') -&gt; 'typing.Any'</item.method>
+          <item.desc>
+        在当前元素上执行Javascript脚本
+        * @param code, 要执行的JS脚本，必须为javascript函数形式，如:
+        ```python
+        """
+        function (element, args) {
+            // element表示当前元素(HTML元素)
+            // args表示输入的参数
+            return args;
+        }
+        """
+        ```
+        * @param argument, 要传入到JS函数中的参数，必须为字符串，如果需要传入其他类型可以先将其转为JSON字符串形式
+        * @param execution_world, 运行环境，支持值"ISOLATED"(插件环境) 或"MAIN"(网页环境)，默认为"ISOLATED"
+        * @return `Any`, 返回JS脚本执行结果
+        </item.desc>
+        </item>
+        <item display="scroll_to" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#scroll_to" kind="function" name="xbot.web.WebElement.scroll_to">
+          <item.method>scroll_to(self, *, location='bottom', behavior='instant', top=0, left=0, search_up=False) -&gt; 'None'</item.method>
+          <item.desc>
+        在当前网页指定的元素上滚动鼠标滚轮
+        * @param location, 滚动位置, 默认滚动到底部
+            * `'bottom'`, 滚动到底部,
+            * `'top'`, 滚动到顶部
+            * `'point'`, 滚动到指定位置 
+            * `'oneScreen'`, 滚动一屏 
+        * @param behavior, 滚动效果, 默认平滑滚动
+            * `'smooth'`, 平滑滚动
+            * `'instant'`, 瞬间滚动
+        * @param top, 滚动到指定位置的纵坐标
+        * @param left, 滚动到指定位置的横坐标
+        * @param search_up, 若当前元素无滚动条，是否向上搜索具有滚动条元素
+        </item.desc>
+        </item>
+        <item display="drag_to" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#drag_to" kind="function" name="xbot.web.WebElement.drag_to">
+          <item.method>drag_to(self, *, simulative=True, behavior='smooth', top=0, left=0, delay_after=1, anchor=None, move_speed='middle') -&gt; 'None'</item.method>
+          <item.desc>
+        拖拽网页元素到指定位置
+        * @param simulative, 是否模拟人工拖拽, 默认值为True模拟人工
+        * @param behavior, 滚动效果, 默认平滑滚动
+            * `'smooth'`, 平滑拖拽
+            * `'instant'`, 瞬间拖拽
+        * @param top, 相对于当前元素中心的纵向位移
+        * @param left, 相对于当前元素中心的横向位移
+        * @param delay_after：指令执行成功后延迟执行时间，默认值为1s
+        * @param anchor, 锚点, 鼠标在拖拽元素中按下的位置以及偏移量元组, 可为 `None`, 默认值为 `None` 为 `None` 时默认在元素中心按下且无偏移量, 参数结构如下:
+            * `'sudoku_part'`, 鼠标在拖拽元素中按下的部位, 默认在拖拽元素的中心位置按下
+                * `'topLeft'`, 拖拽元素的左上角按下
+                * `'topCenter'`, 拖拽元素的上中部按下
+                * `'topRight'`, 拖拽元素的右上角按下
+                * `'middleLeft'`, 拖拽元素的左中部按下
+                * `'middleCenter'`, 拖拽元素的中心按下
+                * `'middleRight'`, 拖拽元素的中部按下
+                * `'bottomLeft'`, 拖拽元素的左下角按下
+                * `'bottomCenter'`, 拖拽元素的中下部按下
+                * `'bottomRight'`, 拖拽元素的右下角按下
+                * `'random'`, 随机在拖拽元素矩形范围内选择锚点
+            * `'offset_x'`, 鼠标按下位置的水平偏移量
+            * `'offset_y'`, 鼠标按下位置的垂直偏移量
+        * @param move_speed, 移动鼠标到指定坐标的速度, 默认瞬间移动到目标坐标
+            * `'instant'`, 瞬间
+            * `'fast'`, 快速
+            * `'middle'`, 中速
+            * `'slow'`, 慢速
+        </item.desc>
+        </item>
+        <item display="get_all_select_items" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_all_select_items" kind="function" name="xbot.web.WebElement.get_all_select_items">
+          <item.method>get_all_select_items(self) -&gt; 'typing.List[str]'</item.method>
+          <item.desc>
+        获取网页下拉框全部下拉选项
+        * @return `typing.List[str]`, 返回下拉框的全部下拉选项列表
+        </item.desc>
+        </item>
+        <item display="get_selected_item" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#get_selected_item" kind="function" name="xbot.web.WebElement.get_selected_item">
+          <item.method>get_selected_item(self) -&gt; 'typing.List[str]'</item.method>
+          <item.desc>
+        获取网页下拉框当前选中的项
+        * @return `typing.List[str]`, 返回下拉框当前选中项
+        </item.desc>
+        </item>
+        <item display="upload" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#upload" kind="function" name="xbot.web.WebElement.upload">
+          <item.method>upload(self, file_names, *, simulative=False, clipboard_input=True, dialog_timeout=20, force_ime_ENG=False, send_key_delay=50, focus_timeout=1000) -&gt; 'None'</item.method>
+          <item.desc>
+        上传文件
+        * @param file_names, 要上传文件完整路径; 如果需要多文件上传, 输入完整路径数组，比如: ["C:\test.txt","C:\text1.txt"]
+        * @param simulative, 模拟输入: 通过模拟人工的方式触发输入事件; 非模拟输入(自动化接口输入): 调用元素自身实现的自动化接口输入; 默认值为`False`
+        * @param clipboard_input, 是否使用剪切板输入文件路径
+        * @param dialog_timeout, 点击上传按钮后，等待文件选择框的最大时间, 默认为20s
+        * @param force_ime_ENG, 使用模拟输入时会自动切换当前输入法为英文输入状态, 以避免输入法造成的输入错误问题。存在不常见的输入法切换英文输入状态不成功的情况, 需要指定强制加载美式键盘(ENG), 确保模拟输入不受中文输入法影响, 默认值为`False`
+        * @param send_key_delay, 两次按键之间的时间间隔(仅模拟输入有效, 对影刀浏览器该参数无效)，默认为50ms
+        * @param focus_timeout, 焦点超时时间(获取焦点和输入操作的间隔), 默认为1000ms
+        </item.desc>
+        </item>
+        <item display="download" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·element.html#download" kind="function" name="xbot.web.WebElement.download">
+          <item.method>download(self, file_folder, *, file_name=None, overwrite=True, wait_complete=True, wait_complete_timeout=300, simulative=False, clipboard_input=True, dialog_timeout=20, force_ime_ENG=False, send_key_delay=50, focus_timeout=1000) -&gt; 'str'</item.method>
+          <item.desc>
+        下载文件
+        * @param file_folder, 保存下载文件的文件夹
+        * @param file_name, 保存文件名, 为None时, 使用下载资源默认文件名, 若无默认文件名则自动为下载资源生成不重复的文件名
+        * @param overwrite, 指定当保存文件夹下已存在同名文件时要执行的操作, True: 覆盖; False: 自动添加后缀; 默认值为`True`
+        * @param wait_complete, 是否等待下载完成，默认为True
+        * @param wait_complete_timeout,等待下载超时时间，单位(秒)
+        * @param simulative, 模拟输入: 通过模拟人工的方式触发输入事件; 非模拟输入(自动化接口输入): 调用元素自身实现的自动化接口输入; 默认值为`False`
+        * @param clipboard_input, 是否使用剪切板输入文件路径
+        * @param dialog_timeout, 点击上传按钮后，等待文件选择框的最大时间, 默认为20s
+        * @param force_ime_ENG, 使用模拟输入时会自动切换当前输入法为英文输入状态, 以避免输入法造成的输入错误问题。存在不常见的输入法切换英文输入状态不成功的情况, 需要指定强制加载美式键盘(ENG), 确保模拟输入不受中文输入法影响, 默认值为`False`
+        * @param send_key_delay, 两次按键之间的时间间隔，默认为50ms
+        * @param focus_timeout, 焦点超时时间(获取焦点和输入操作的间隔), 默认为1000ms
+        * @return `str`, 下载完成的文件完整路径
+        </item.desc>
+        </item>
+      </item>
+      <item display="WebBrowser" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html" kind="class" name="xbot.web.WebBrowser">
+        <item.method>WebBrowser(controller, bid, product_name)</item.method>
+        <item.desc>
+    浏览器自动化模块
+    </item.desc>
+        <item display="get_url" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#get_url" kind="function" name="xbot.web.WebBrowser.get_url">
+          <item.method>get_url(self) -&gt; str</item.method>
+          <item.desc>
+        获取网址
+        * @return `str`, 返回网页地址
+        </item.desc>
+        </item>
+        <item display="get_title" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#get_title" kind="function" name="xbot.web.WebBrowser.get_title">
+          <item.method>get_title(self) -&gt; str</item.method>
+          <item.desc>
+        获取网页标题
+        * @return `str`, 返回网页标题
+        </item.desc>
+        </item>
+        <item display="get_text" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#get_text" kind="function" name="xbot.web.WebBrowser.get_text">
+          <item.method>get_text(self) -&gt; str</item.method>
+          <item.desc>
+        获取网页文本内容
+        * @return `str`, 返回网页内容
+        </item.desc>
+        </item>
+        <item display="get_html" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#get_html" kind="function" name="xbot.web.WebBrowser.get_html">
+          <item.method>get_html(self) -&gt; str</item.method>
+          <item.desc>
+        获取网页html
+        * @return `str`, 返回网页HTML内容
+        </item.desc>
+        </item>
+        <item display="activate" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#activate" kind="function" name="xbot.web.WebBrowser.activate">
+          <item.method>activate(self) -&gt; None</item.method>
+          <item.desc>
+        激活网页
+        </item.desc>
+        </item>
+        <item display="navigate" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#navigate" kind="function" name="xbot.web.WebBrowser.navigate">
+          <item.method>navigate(self, url, *, load_timeout=20) -&gt; None</item.method>
+          <item.desc>
+        跳转至新网址
+        * @param url, 新网页地址
+        * @param load_timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        </item.desc>
+        </item>
+        <item display="go_back" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#go_back" kind="function" name="xbot.web.WebBrowser.go_back">
+          <item.method>go_back(self, *, load_timeout=20) -&gt; None</item.method>
+          <item.desc>
+        网页回退
+        * @param load_timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        </item.desc>
+        </item>
+        <item display="go_forward" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#go_forward" kind="function" name="xbot.web.WebBrowser.go_forward">
+          <item.method>go_forward(self, *, load_timeout=20) -&gt; None</item.method>
+          <item.desc>
+        网页前进
+        * @param load_timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        </item.desc>
+        </item>
+        <item display="reload" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#reload" kind="function" name="xbot.web.WebBrowser.reload">
+          <item.method>reload(self, ignore_cache=False, *, load_timeout=20) -&gt; None</item.method>
+          <item.desc>
+        网页重新加载
+        * @param ignore_cache, 是否忽略缓存，默认不忽略
+        * @param load_timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        </item.desc>
+        </item>
+        <item display="stop_load" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#stop_load" kind="function" name="xbot.web.WebBrowser.stop_load">
+          <item.method>stop_load(self) -&gt; None</item.method>
+          <item.desc>
+        网页停止加载
+        </item.desc>
+        </item>
+        <item display="is_load_completed" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#is_load_completed" kind="function" name="xbot.web.WebBrowser.is_load_completed">
+          <item.method>is_load_completed(self) -&gt; bool</item.method>
+          <item.desc>
+        判断网页是否加载完成
+        * @param `bool`, 返回网页是否加载完成, 完成返回`True`, 否则返回`False`
+        </item.desc>
+        </item>
+        <item display="wait_load_completed" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#wait_load_completed" kind="function" name="xbot.web.WebBrowser.wait_load_completed">
+          <item.method>wait_load_completed(self, timeout=20) -&gt; None</item.method>
+          <item.desc>
+        等待网页加载完成
+        * @timeout, 等待加载超时时间, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        </item.desc>
+        </item>
+        <item display="close" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#close" kind="function" name="xbot.web.WebBrowser.close">
+          <item.method>close(self, *, ignore_beforeunload=False) -&gt; None</item.method>
+          <item.desc>
+        关闭网页
+        * @param ignore_beforeunload, 是否忽略关闭前的`确认离开页面`对话框, 默认False, 仅适用于 Chrome、Edge、360 安全浏览器和其它自定义浏览器
+        </item.desc>
+        </item>
+        <item display="execute_javascript" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#execute_javascript" kind="function" name="xbot.web.WebBrowser.execute_javascript">
+          <item.method>execute_javascript(self, code, argument=None, execution_world='ISOLATED') -&gt; Any</item.method>
+          <item.desc>
+        执行Javascript脚本
+        * @param code, 要执行的JS脚本，必须为javascript函数形式，如:
+        ```python
+        """
+        function (element, args) {
+            // element为null
+            // args表示输入的参数
+            return args;
+        }
+        """
+        ```
+        * @param argument, 要传入到JS函数中的参数，必须为字符串，如果需要传入其他类型可以先将其转为JSON字符串形式
+        * @param execution_world, 运行环境，支持值"ISOLATED"(插件环境) 或"MAIN"(网页环境)
+        * @return `Any`, 返回JS脚本执行结果
+        </item.desc>
+        </item>
+        <item display="scroll_to" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#scroll_to" kind="function" name="xbot.web.WebBrowser.scroll_to">
+          <item.method>scroll_to(self, *, location='bottom', behavior='smooth', top=0, left=0) -&gt; None</item.method>
+          <item.desc>
+        鼠标滚动网页
+        * @param location, 网页要滚动到的位置, 默认滚动到底部
+            *`'bottom'` 滚动到底部
+            *`'top'`, 滚动到顶部
+            *`'point'`, 滚动到指定位置
+            *`'oneScreen'`, 滚动一屏 
+        * @param behavior, 网页滚动效果, 默认瞬间滚动
+            *`'instant'`, 瞬间滚动
+            *`'smooth'`, 平滑滚动
+        * @param top, 滚动到指定位置的纵坐标
+        * @param left, 滚动到指定位置的横坐标
+        </item.desc>
+        </item>
+        <item display="handle_javascript_dialog" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#handle_javascript_dialog" kind="function" name="xbot.web.WebBrowser.handle_javascript_dialog">
+          <item.method>handle_javascript_dialog(self, dialog_result='ok', *, text=None, wait_appear_timeout=20) -&gt; None</item.method>
+          <item.desc>
+        处理网页对话框
+        * @param dialog_result, 网页对话框处理方式
+            *`'ok'`, 确定,
+            *`'cancel'`, 取消
+        * @param text, 输入网页对话框的内容, 可为None
+        * @param wait_appear_timeout, 等待网页对话框出现, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        </item.desc>
+        </item>
+        <item display="get_javascript_dialog_text" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#get_javascript_dialog_text" kind="function" name="xbot.web.WebBrowser.get_javascript_dialog_text">
+          <item.method>get_javascript_dialog_text(self, *, wait_appear_timeout=20) -&gt; str</item.method>
+          <item.desc>
+        获取网页对话框内容
+        * @param wait_appear_timeout, 等待网页对话框出现, 默认超时时间20s, 如果网页超时未加载完成则抛出`UIAError`异常
+        * @return `str`, 返回网页对话框的内容
+        </item.desc>
+		</item>
+        <item display="start_monitor_network" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#start_monitor_network" kind="function" name="xbot.web.WebBrowser.start_monitor_network">
+          <item.method>start_monitor_network(self, *, url='', use_wildcard=False, resource_type='All') -&gt; None</item.method>
+          <item.desc>
+        监听网页请求,根据输入的资源路径Url,筛选网页请求结果
+        * @param url, 资源路径Url,为空代表不进行url匹配
+        * @param use_wildcard, 是否使用通配符方式匹配, 默认为`False`模糊匹配, 如果为`True`则使用通配符方式匹配
+        * @param resource_type, 要保留的网页请求类型, 包括
+            * All, XHR, Script, Stylesheet, Image, Media, Font, Document
+            * WebSocket, Manifest, TextTrack, Fetch, EventSource, Other
+            可以使用|连接，代表保留多种资源类型如"Fetch|Script"
+        </item.desc>
+        </item>
+        <item display="stop_monitor_network" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#stop_monitor_network" kind="function" name="xbot.web.WebBrowser.stop_monitor_network">
+          <item.method>stop_monitor_network(self) -&gt; None</item.method>
+          <item.desc>
+        停止监听网页请求
+        </item.desc>
+        </item>
+        <item display="get_responses" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#get_responses" kind="function" name="xbot.web.WebBrowser.get_responses">
+          <item.method>get_responses(self, *, url='', use_wildcard=False, resource_type='All') -&gt; list</item.method>
+          <item.desc>
+        根据输入的资源路径Url,筛选网页请求结果,列表项键包括'url'、type'、'headers'、'body'、'base64Encoded'、'status'、'requestHeaders'、'requestBody'、'method', 集合中的值可以通过比如 item['body'] 的方式获取
+        * @param url, 资源路径Url
+        * @param use_wildcard, 是否使用通配符方式匹配, 默认为`False`模糊匹配, 如果为`True`则使用通配符方式匹配
+        * @param resource_type, 要保留的网页请求类型, 包括
+            * All, XHR, Script, Stylesheet, Image, Media, Font, Document
+            * WebSocket, Manifest, TextTrack, Fetch, EventSource, Other
+            可以使用|连接，代表保留多种资源类型如"Fetch|Script"
+        * @return `list[dict]`, 返回获取到的网页请求结果列表, 列表项键包括'url'、type'、'headers'、'body'、'base64Encoded'、'status'、'requestHeaders'、'requestBody'、'method',集合中的值可以通过比如 item['body'] 的方式获取"
+        </item.desc>
+        </item>
+        <item display="wait_appear" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#wait_appear" kind="function" name="xbot.web.WebBrowser.wait_appear">
+          <item.method>wait_appear(self, selector_or_element, timeout=20) -&gt; bool</item.method>
+          <item.desc>
+        等待元素出现
+        * @param selector_or_element, 要等待的目标元素, 支持以下格式: 
+            * 选择器名称, `str`类型
+            * 选择器对象, `Selector`类型
+            * Web元素对象, `WebElement`类型
+        * @param timeout, 等待网页元素出现超时时间, 默认超时时间20s
+        * @return `bool`, 返回网页元素是否出现, 出现返回`True`, 否则返回`False`
+        </item.desc>
+        </item>
+        <item display="wait_disappear" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#wait_disappear" kind="function" name="xbot.web.WebBrowser.wait_disappear">
+          <item.method>wait_disappear(self, selector_or_element, timeout=20) -&gt; bool</item.method>
+          <item.desc>
+        等待元素消失
+        * @param selector_or_element, 要等待的目标元素, 支持以下格式: 
+            * 选择器名称, `str`类型
+            * 选择器对象, `Selector`类型
+            * Web元素对象, `WebElement`类型
+        * @param timeout, 等待网页元素消失超时时间, 默认超时时间20s
+        * @return `bool`, 返回网页元素是否消失的结果, 消失返回`True`, 否则返回`False`
+        </item.desc>
+        </item>
+        <item display="find_all" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#find_all" kind="function" name="xbot.web.WebBrowser.find_all">
+          <item.method>find_all(self, selector, *, timeout=20) -&gt; List[xbot.web.element.WebElement]</item.method>
+          <item.desc>
+        在当前网页中获取与选择器匹配的相似网页元素列表, 如果没有相似元素则返回一个空列表
+        * @param selector, 要查找的选择器, 支持以下格式: 
+            * 选择器名称, `str`类型
+            * 选择器对象, `Selector`类型
+        * @param timeout, 获取网页相似元素列表超时时间, 默认超时时间20s
+        * @return `List[WebElement]`, 返回和目标元素相似网页元素列表
+        </item.desc>
+        </item>
+        <item display="find_all_by_css" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#find_all_by_css" kind="function" name="xbot.web.WebBrowser.find_all_by_css">
+          <item.method>find_all_by_css(self, css_selector, *, timeout=20) -&gt; List[xbot.web.element.WebElement]</item.method>
+          <item.desc>
+        在当前网页中获取符合CSS选择器的网页元素列表, 如果没有相似元素则返回一个空列表
+        * @param css_selector, CSS选择器 (`str`)
+        * @param timeout, 获取网页相似元素列表超时时间, 默认超时时间20s
+        * @return `List[WebElement]`, 返回相似网页元素列表
+        </item.desc>
+        </item>
+        <item display="find_all_by_xpath" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#find_all_by_xpath" kind="function" name="xbot.web.WebBrowser.find_all_by_xpath">
+          <item.method>find_all_by_xpath(self, xpath_selector, *, timeout=20) -&gt; List[xbot.web.element.WebElement]</item.method>
+          <item.desc>
+        在当前网页中获取符合Xpath选择器的网页元素列表, 如果没有相似元素则返回一个空列表
+        * @param xpath_selector, Xpath选择器 (`str`)
+        * @param timeout, 获取网页相似元素列表超时时间, 默认超时时间20s, 
+        * @return `List[WebElement]`, 返回相似网页元素列表
+        </item.desc>
+        </item>
+        <item display="find" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#find" kind="function" name="xbot.web.WebBrowser.find">
+          <item.method>find(self, selector, *, timeout=20) -&gt; xbot.web.element.WebElement</item.method>
+          <item.desc>
+        在当前网页中获取与选择器匹配的网页元素对象, 如果找到多个或者未找到相似控件则抛出 `UIAError` 异常
+        * @param selector, 要查找的选择器, 支持以下格式: 
+            * 选择器名称, `str`类型
+            * 选择器对象, `Selector`类型
+        * @param timeout, 获取目标网页元素对象超时时间, 默认超时时间20s
+        * @return `WebElement`, 返回目标网页元素对象
+        </item.desc>
+        </item>
+        <item display="find_by_css" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#find_by_css" kind="function" name="xbot.web.WebBrowser.find_by_css">
+          <item.method>find_by_css(self, css_selector, *, timeout=20) -&gt; xbot.web.element.WebElement</item.method>
+          <item.desc>
+        在当前网页中获取符合CSS选择器的网页元素对象, 如果找到多个或者未找到相似控件则抛出 `UIAError` 异常
+        * @param css_selector, CSS选择器 (`str`)
+        * @param timeout, 以CSS选择器获取网页元素对象超时时间, 默认超时时间20s
+        * @return `WebElement`, 返回网页元素对象
+        </item.desc>
+        </item>
+        <item display="find_by_xpath" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#find_by_xpath" kind="function" name="xbot.web.WebBrowser.find_by_xpath">
+          <item.method>find_by_xpath(self, xpath_selector, *, timeout=20) -&gt; xbot.web.element.WebElement</item.method>
+          <item.desc>
+        在当前网页中获取符合Xpath选择器的网页元素对象, 如果找到多个或者未找到相似控件则抛出 `UIAError` 异常
+        * @param xpath_selector, Xpath选择器 (`str`)
+        * @param timeout, 以Xpath选择器获取网页元素对象超时时间, 默认超时时间20s
+        * @return `WebElement`, 返回网页元素对象
+        </item.desc>
+        </item>
+        <item display="is_element_displayed" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#is_element_displayed" kind="function" name="xbot.web.WebBrowser.is_element_displayed">
+          <item.method>is_element_displayed(self, selector) -&gt; bool</item.method>
+          <item.desc>
+        网页元素是否可见
+        * @param selector, 要查找的选择器, 支持以下格式: 
+            * 选择器名称, `str`类型
+            * 选择器对象, `Selector`类型
+            * 动态元素, `WebElement`类型
+        * @return `bool`, 返回网页元素是否可见, 可见返回`True`, 不可见返回 `False` 
+        </item.desc>
+        </item>
+        <item display="extract_table" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#extract_table" kind="function" name="xbot.web.WebBrowser.extract_table">
+          <item.method>extract_table(self, table_selector, *, exclude_thead=False, timeout=20) -&gt; List[List[str]]</item.method>
+          <item.desc>
+        获取选择器对应表格数据
+        * @param table_selector, 表格选择器, 支持以下格式:
+            * 选择器名称, `str`类型
+            * 选择器对象, `TableSelector`类型
+        * @param exclude_thead, 表格数据抓取多页时，只保留第一页抓取结果的表头。默认 Fasle，结果保留每页抓取的结果的表头（仅对表格元素生效）
+        * @param timeout, 在网页上查找和目标元素相似的元素列表超时时间, 默认超时时间20s
+        * @return `list`, 返回网页上与目标元素相似的元素列表
+        </item.desc>
+        </item>
+        <item display="dowload_url" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#dowload_url" kind="function" name="xbot.web.WebBrowser.dowload_url">
+          <item.method>dowload_url(self, url, file_folder, *, file_name=None, overwrite=True, wait_complete=False, wait_complete_timeout=60, simulative=False, clipboard_input=True, dialog_timeout=20, force_ime_ENG=False, send_key_delay=50, focus_timeout=1000) -&gt; str</item.method>
+          <item.desc>
+        根据下载地址下载文件
+        * @param url, 下载地址
+        * @param file_folder, 保存下载文件的文件夹
+        * @param file_name, 保存文件名, 为None时, 使用下载资源默认文件名, 若无默认文件名则自动为下载资源生成不重复的文件名
+        * @param overwrite, 指定当保存文件夹下已存在同名文件时要执行的操作, True: 覆盖; False: 自动添加后缀; 默认值为`True`
+        * @param wait_complete, 是否等待下载完成，默认为False
+        * @param wait_complete_timeout,等待下载完成超时时间，单位(秒)
+        * @param simulative, 模拟输入: 通过模拟人工的方式触发输入事件; 非模拟输入(自动化接口输入): 调用元素自身实现的自动化接口输入; 默认值为`False`
+        * @param clipboard_input, 是否使用剪切板输入文件路径
+        * @param dialog_timeout, 点击上传按钮后，等待文件选择框的最大时间,单位（秒）
+        * @param force_ime_ENG, 使用模拟输入时会自动切换当前输入法为英文输入状态, 以避免输入法造成的输入错误问题。存在不常见的输入法切换英文输入状态不成功的情况, 需要指定强制加载美式键盘(ENG), 确保模拟输入不受中文输入法影响, 默认值为`False`
+        * @param send_key_delay, 两次按键之间的时间间隔，默认为50ms
+        * @param focus_timeout,  点击文件选择输入框获取焦点的等待时间，单位（毫秒）
+        * @return `str`, 下载完成的文件完整路径
+        </item.desc>
+        </item>
+        <item display="screenshot" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#screenshot" kind="function" name="xbot.web.WebBrowser.screenshot">
+          <item.method>screenshot(self, folder_path, *, file_name=None, full_size=True, piece_height=0, height=0) -&gt; None</item.method>
+          <item.desc>
+        对网页做截图操作
+        * @param folder_path, 保存到的目标文件夹
+        * @param file_name, 保存到的目标文件，若空，自动生成, 注意文件名不能包含下列任何字符: \ / : * ? " &lt; &gt; |
+        * @param full_size, 是否截取完整网页，True截取完整网页，False截取可视区域，默认为True
+        * @param piece_height, 指定单次截图的高度(相对于缩放100%)，可根据机器性能来调整每次截图高度，以提高截图的效率，建议每次不要超过5000
+        * @param height, 设置最大截图的高度，用于网页过长，导致截图失败的情况。默认值为25000
+        </item.desc>
+        </item>
+        <item display="screenshot_to_clipboard" help="yddoc/language/zh-cn/接口文档/xbot·web/xbot·web·browser.html#screenshot_to_clipboard" kind="function" name="xbot.web.WebBrowser.screenshot_to_clipboard">
+          <item.method>screenshot_to_clipboard(self, *, full_size=True, piece_height=0, height=0) -&gt; None</item.method>
+          <item.desc>
+        对网页做截图操作并保存到剪贴板中
+        * @param full_size, 是否截取完整网页，True截取完整网页，False截取可视区域，默认为True
+        * @param piece_height, 指定单次截图的高度(相对于缩放100%)，可根据机器性能来调整每次截图高度，以提高截图的效率，建议每次不要超过5000
+        * @param height, 设置最大截图的高度，用于网页过长，导致截图失败的情况。默认值为25000
+        </item.desc>
+        </item>
+      </item>
+</item>
+    
