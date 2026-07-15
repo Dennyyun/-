@@ -5,210 +5,176 @@ import fnmatch
 from collections.abc import Mapping
 from threading import Lock
 from typing import Any
-from weakref import WeakKeyDictionary
 
 RESOURCE_TYPES = frozenset(
     {
-        "Document",
-        "Stylesheet",
-        "Image",
-        "Media",
-        "Font",
-        "Script",
-        "TextTrack",
-        "XHR",
-        "Fetch",
-        "Prefetch",
-        "EventSource",
-        "WebSocket",
-        "Manifest",
-        "SignedExchange",
-        "Ping",
-        "CSPViolationReport",
-        "Preflight",
+        "Document", "Stylesheet", "Image", "Media", "Font", "Script",
+        "TextTrack", "XHR", "Fetch", "Prefetch", "EventSource", "WebSocket",
+        "Manifest", "SignedExchange", "Ping", "CSPViolationReport", "Preflight",
         "Other",
     }
 )
-_RESOURCE_TYPE_MAP = {item.casefold(): item for item in RESOURCE_TYPES}
-_STOPPED_RESPONSES: WeakKeyDictionary[Any, list[dict[str, Any]]] = WeakKeyDictionary()
-_STOPPED_RESPONSES_LOCK = Lock()
-_DRAIN_BATCH_SIZE = 1000
-_DRAIN_TIMEOUT = 0.02
+_TYPE_MAP = {item.casefold(): item for item in RESOURCE_TYPES}
+_STOPPED: dict[int, list[dict[str, Any]]] = {}
+_LOCK = Lock()
 
 
-def _parse_resource_types(resource_type: str) -> list[str]:
-    if not isinstance(resource_type, str):
+def _types(value: str) -> list[str]:
+    if not isinstance(value, str):
         raise TypeError("resource_type 必须是字符串")
-    names = [item.strip() for item in resource_type.split("|") if item.strip()]
-    if not names or any(item.casefold() == "all" for item in names):
+    values = [item.strip() for item in value.split("|") if item.strip()]
+    if not values or any(item.casefold() == "all" for item in values):
         return []
-
     result: list[str] = []
-    for name in names:
-        normalized = _RESOURCE_TYPE_MAP.get(name.casefold())
+    for item in values:
+        normalized = _TYPE_MAP.get(item.casefold())
         if normalized is None:
-            supported = "、".join(sorted(RESOURCE_TYPES))
-            raise ValueError(f"不支持的资源类型：{name}；可用类型：All、{supported}")
+            raise ValueError(f"不支持的资源类型：{item}")
         if normalized not in result:
             result.append(normalized)
     return result
 
 
-def _configure_targets(listener: Any, url: str, use_wildcard: bool) -> None:
-    target: str | bool = fnmatch.translate(url) if url and use_wildcard else url or True
-    is_regex = bool(url and use_wildcard)
+def _target(url: str, wildcard: bool) -> tuple[str | bool, bool]:
+    if not url:
+        return True, False
+    return (fnmatch.translate(url), True) if wildcard else (url, False)
+
+
+def _configure(listener: Any, url: str, wildcard: bool, types: list[str]) -> None:
+    target, is_regex = _target(url, wildcard)
+    if hasattr(listener, "set_targets"):
+        listener.set_targets(target, is_regex, method=("GET", "POST"), res_type=types or True)
+        return
     if hasattr(listener, "set_urls"):
         listener.set_urls(target, is_regex)
+        listener.set_method.all()
+        if not types:
+            listener.set_res_type.all()
+        else:
+            getattr(listener.set_res_type, types[0])(only=True)
+            for item in types[1:]:
+                getattr(listener.set_res_type, item)()
         return
-    if hasattr(listener, "set_targets"):
-        listener.set_targets(target, is_regex)
-        return
-    raise RuntimeError("当前 DrissionPage 不支持 4.2+ 网络监听目标配置")
+    raise RuntimeError("当前 DrissionPage 不支持网络监听配置")
 
 
-def _configure_filters(listener: Any, resource_types: list[str]) -> None:
-    listener.set_method.all()
-    resource_setter = listener.set_res_type
-    if not resource_types:
-        resource_setter.all()
-        return
-    getattr(resource_setter, resource_types[0])(only=True)
-    for name in resource_types[1:]:
-        getattr(resource_setter, name)()
-
-
-def _start_monitor_network(
-    page: Any,
-    url: str,
-    use_wildcard: bool,
-    resource_type: str,
-) -> None:
-    if not isinstance(url, str):
-        raise TypeError("url 必须是字符串")
-    if not isinstance(use_wildcard, bool):
-        raise TypeError("use_wildcard 必须是布尔值")
-    listener = page.listen
-    _configure_targets(listener, url, use_wildcard)
-    _configure_filters(listener, _parse_resource_types(resource_type))
-    with _STOPPED_RESPONSES_LOCK:
-        _STOPPED_RESPONSES.pop(page, None)
-    listener.start()
-
-
-def _drain_packets(listener: Any) -> list[Any]:
+def _drain(listener: Any) -> list[Any]:
     packets: list[Any] = []
     while True:
-        batch = listener.wait(
-            count=_DRAIN_BATCH_SIZE,
-            timeout=_DRAIN_TIMEOUT,
-            fit_count=False,
-            raise_err=False,
-        )
-        if batch is False or batch is None:
+        batch = listener.wait(count=1000, timeout=0.02, fit_count=False, raise_err=False)
+        if batch in (False, None):
             break
         current = list(batch) if isinstance(batch, (list, tuple)) else [batch]
         packets.extend(current)
-        if len(current) < _DRAIN_BATCH_SIZE:
+        if len(current) < 1000:
             break
     return packets
 
 
-def _to_plain(value: Any) -> Any:
+def _plain(value: Any) -> Any:
     if value is None or isinstance(value, (str, int, float, bool)):
         return value
     if isinstance(value, bytes):
         return base64.b64encode(value).decode("ascii")
     if isinstance(value, Mapping):
-        return {str(key): _to_plain(item) for key, item in value.items()}
+        return {str(key): _plain(item) for key, item in value.items()}
     if isinstance(value, (list, tuple, set)):
-        return [_to_plain(item) for item in value]
+        return [_plain(item) for item in value]
     return str(value)
 
 
-def _headers_to_dict(value: Any) -> dict[str, Any]:
+def _headers(value: Any) -> dict[str, Any]:
     if value is None:
         return {}
     if isinstance(value, Mapping):
-        return {str(key): _to_plain(item) for key, item in value.items()}
+        return {str(key): _plain(item) for key, item in value.items()}
     return dict(value)
 
 
-def _serialize_packet(packet: Any) -> dict[str, Any]:
+def _packet(packet: Any) -> dict[str, Any]:
     request = getattr(packet, "request", None)
-    response = (
-        None
-        if getattr(packet, "is_failed", False)
-        else getattr(packet, "response", None)
-    )
-    resource_type = getattr(packet, "resourceType", None) or getattr(
-        packet, "type", "Other"
-    )
+    response = None if getattr(packet, "is_failed", False) else getattr(packet, "response", None)
+    resource_type = getattr(packet, "resourceType", None) or getattr(packet, "type", "Other")
     body = getattr(response, "body", None) if response is not None else None
     if body is None and resource_type in {"WebSocket", "EventSource"}:
         body = getattr(packet, "data", None)
     return {
         "url": getattr(packet, "url", None),
         "type": resource_type,
-        "headers": _headers_to_dict(getattr(response, "headers", None)),
-        "body": _to_plain(body),
+        "headers": _headers(getattr(response, "headers", None)),
+        "body": _plain(body),
         "base64Encoded": isinstance(body, bytes),
         "status": getattr(response, "status", None),
-        "requestHeaders": _headers_to_dict(getattr(request, "headers", None)),
-        "requestBody": _to_plain(getattr(request, "postData", None)),
+        "requestHeaders": _headers(getattr(request, "headers", None)),
+        "requestBody": _plain(getattr(request, "postData", None)),
         "method": getattr(packet, "method", None) or getattr(request, "method", None),
     }
 
 
-def _stop_monitor_network(page: Any) -> None:
-    listener = page.listen
-    packets = _drain_packets(listener) if listener.listening else []
-    responses = [_serialize_packet(packet) for packet in packets]
-    listener.stop()
-    with _STOPPED_RESPONSES_LOCK:
-        _STOPPED_RESPONSES[page] = responses
-
-
-def _matches_url(value: str, pattern: str, use_wildcard: bool) -> bool:
+def _url_matches(value: str, pattern: str, wildcard: bool) -> bool:
     if not pattern:
         return True
-    return fnmatch.fnmatchcase(value, pattern) if use_wildcard else pattern in value
+    return fnmatch.fnmatchcase(value, pattern) if wildcard else pattern in value
 
 
-def _get_responses(
-    page: Any,
-    url: str,
-    use_wildcard: bool,
-    resource_type: str,
-) -> list[dict[str, Any]]:
-    if not isinstance(url, str):
-        raise TypeError("url 必须是字符串")
-    if not isinstance(use_wildcard, bool):
-        raise TypeError("use_wildcard 必须是布尔值")
-    resource_types = set(_parse_resource_types(resource_type))
-    with _STOPPED_RESPONSES_LOCK:
-        responses = list(_STOPPED_RESPONSES.pop(page, []))
-    if page.listen.listening:
-        responses.extend(
-            _serialize_packet(packet) for packet in _drain_packets(page.listen)
-        )
-    return [
-        item
-        for item in responses
-        if _matches_url(str(item.get("url") or ""), url, use_wildcard)
-        and (not resource_types or item.get("type") in resource_types)
-    ]
+def start_monitor_network(page, url: str, use_wildcard: bool, resource_type: str):
+    """开始监听网页网络请求。
 
+    @params page：DrissionPage 页面对象。
+    @params url：网页地址或 URL 匹配条件。
+    @params use_wildcard：是否使用通配符匹配。
+    @params resource_type：网络资源类型。
+    """
+    """对应 WebBrowser.start_monitor_network。"""
+    from .db_browser import _resolve_page
 
-def start_monitor_network(page, url, use_wildcard, resource_type):
-    """开始监听网络请求。"""
-    _start_monitor_network(page, url, use_wildcard, resource_type)
+    page = _resolve_page(page)
+    if not isinstance(url, str) or not isinstance(use_wildcard, bool):
+        raise TypeError("url 必须是字符串，use_wildcard 必须是布尔值")
+    _configure(page.listen, url, use_wildcard, _types(resource_type))
+    with _LOCK:
+        _STOPPED.pop(id(page), None)
+    page.listen.start()
 
 
 def stop_monitor_network(page):
-    """停止监听网络请求。"""
-    _stop_monitor_network(page)
+    """停止网络监听。
+
+    @params page：DrissionPage 页面对象。
+    """
+    """停止监听并保留尚未读取的数据包。"""
+    from .db_browser import _resolve_page
+
+    page = _resolve_page(page)
+    packets = _drain(page.listen) if page.listen.listening else []
+    responses = [_packet(packet) for packet in packets]
+    page.listen.stop()
+    with _LOCK:
+        _STOPPED[id(page)] = responses
 
 
-def get_responses(page, url, use_wildcard, resource_type):
-    """获取网络响应。"""
-    return _get_responses(page, url, use_wildcard, resource_type)
+def get_responses(page, url: str, use_wildcard: bool, resource_type: str):
+    """获取网络监听结果。
+
+    @params page：DrissionPage 页面对象。
+    @params url：网页地址或 URL 匹配条件。
+    @params use_wildcard：是否使用通配符匹配。
+    @params resource_type：网络资源类型。
+    """
+    """获取并清空已捕获的响应。"""
+    from .db_browser import _resolve_page
+
+    page = _resolve_page(page)
+    if not isinstance(url, str) or not isinstance(use_wildcard, bool):
+        raise TypeError("url 必须是字符串，use_wildcard 必须是布尔值")
+    wanted = set(_types(resource_type))
+    with _LOCK:
+        responses = list(_STOPPED.pop(id(page), []))
+    if page.listen.listening:
+        responses.extend(_packet(packet) for packet in _drain(page.listen))
+    return [
+        item for item in responses
+        if _url_matches(str(item.get("url") or ""), url, use_wildcard)
+        and (not wanted or item.get("type") in wanted)
+    ]
